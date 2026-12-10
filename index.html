@@ -7,270 +7,76 @@
   <style>
     :root {
       --bg1: #0f1028;
-      --bg2: #29113f;
       --hot: #ff3d81;
       --gold: #ffd166;
       --cyan: #35e0ff;
-      --green: #7cff6b;
-      --white: #ffffff;
       --glass: rgba(255,255,255,0.12);
-      --glass2: rgba(255,255,255,0.2);
-      --danger: #ff234a;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      margin: 0; width: 100%; height: 100%; overflow: hidden;
       background: radial-gradient(circle at 30% 20%, #3a1663 0%, var(--bg1) 45%, #050610 100%);
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: white;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: white;
     }
-
-    body {
-      touch-action: none;
-    }
-
-    #game {
-      display: block;
-      width: 100vw;
-      height: 100vh;
-      cursor: pointer;
-    }
-
-    .ui {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-    }
-
+    body { touch-action: none; }
+    #game { display: block; width: 100vw; height: 100vh; cursor: pointer; }
+    .ui { position: fixed; inset: 0; pointer-events: none; }
     .topbar {
-      position: absolute;
-      top: max(14px, env(safe-area-inset-top));
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      position: absolute; top: max(14px, env(safe-area-inset-top)); left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
     }
-
     .pill {
-      pointer-events: auto;
-      padding: 10px 13px;
-      border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
-      backdrop-filter: blur(14px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1;
+      pointer-events: auto; padding: 10px 13px; border-radius: 999px; background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+      backdrop-filter: blur(14px); font-weight: 800; letter-spacing: -0.02em; line-height: 1;
     }
-
-    .score {
-      font-size: clamp(22px, 7vw, 52px);
-      text-shadow: 0 4px 18px rgba(0,0,0,0.45);
-    }
-
-    .meta {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: flex-end;
-      font-size: 14px;
-    }
-
-    .center {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
-
+    .score { font-size: clamp(22px, 7vw, 52px); text-shadow: 0 4px 18px rgba(0,0,0,0.45); }
+    .meta { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; font-size: 14px; }
+    .pill.btn { cursor: pointer; }
+    .center { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; }
     .card {
-      width: min(520px, calc(100vw - 32px));
-      pointer-events: auto;
-      text-align: center;
-      padding: 28px;
-      border-radius: 32px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
-      border: 1px solid rgba(255,255,255,0.22);
-      box-shadow: 0 30px 90px rgba(0,0,0,0.42);
-      backdrop-filter: blur(18px);
-      transform: translateY(0);
-      animation: floatIn 0.45s cubic-bezier(.2,.9,.2,1);
+      width: min(520px, calc(100vw - 32px)); pointer-events: auto; text-align: center; padding: 28px;
+      border-radius: 32px; background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 30px 90px rgba(0,0,0,0.42);
+      backdrop-filter: blur(18px); animation: floatIn 0.45s cubic-bezier(.2,.9,.2,1);
     }
-
-    @keyframes floatIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(42px, 11vw, 82px);
-      line-height: .86;
-      letter-spacing: -0.08em;
-      text-transform: uppercase;
-    }
-
+    @keyframes floatIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+    h1 { margin: 0 0 10px; font-size: clamp(42px, 11vw, 82px); line-height: .86; letter-spacing: -0.08em; text-transform: uppercase; }
     .gradient {
       background: linear-gradient(90deg, var(--gold), var(--hot), var(--cyan));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-
-    .sub {
-      margin: 0 auto 22px;
-      max-width: 430px;
-      font-size: clamp(16px, 4vw, 20px);
-      line-height: 1.35;
-      opacity: .88;
-    }
-
-    .rules {
-      display: grid;
-      gap: 10px;
-      margin: 22px 0;
-      text-align: left;
-    }
-
-    .rule {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.1);
-      font-weight: 700;
-    }
-
-    .icon {
-      width: 28px;
-      height: 28px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.16);
-      flex: 0 0 auto;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
+    .sub { margin: 0 auto 22px; max-width: 430px; font-size: clamp(16px, 4vw, 20px); line-height: 1.35; opacity: .88; }
+    .rules { display: grid; gap: 10px; margin: 22px 0; text-align: left; }
+    .rule { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,0.1); font-weight: 700; }
+    .icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,0.16); flex: 0 0 auto; }
+    .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     button {
-      pointer-events: auto;
-      appearance: none;
-      border: 0;
-      border-radius: 999px;
-      padding: 14px 20px;
-      color: white;
-      background: linear-gradient(135deg, var(--hot), #8d4dff);
-      font-weight: 900;
-      font-size: 16px;
-      box-shadow: 0 14px 35px rgba(255,61,129,0.32);
-      cursor: pointer;
-      transform: translateY(0);
-      transition: transform .12s ease, filter .12s ease;
+      pointer-events: auto; appearance: none; border: 0; border-radius: 999px; padding: 14px 20px; color: white;
+      background: linear-gradient(135deg, var(--hot), #8d4dff); font-weight: 900; font-size: 16px;
+      box-shadow: 0 14px 35px rgba(255,61,129,0.32); cursor: pointer; transition: transform .12s ease, filter .12s ease;
     }
-
-    button:active {
-      transform: translateY(2px) scale(.98);
-      filter: brightness(.95);
-    }
-
-    button.secondary {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      box-shadow: none;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
+    button:active { transform: translateY(2px) scale(.98); filter: brightness(.95); }
+    button.secondary { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); box-shadow: none; }
+    .hidden { display: none !important; }
     .hint {
-      position: absolute;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(520px, calc(100vw - 32px));
-      text-align: center;
-      font-size: 14px;
-      opacity: .72;
-      line-height: 1.35;
+      position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+      width: min(520px, calc(100vw - 32px)); text-align: center; font-size: 14px; opacity: .72; line-height: 1.35;
     }
-
-    .flash {
-      position: fixed;
-      inset: 0;
-      background: white;
-      opacity: 0;
-      pointer-events: none;
-      mix-blend-mode: screen;
-    }
-
+    .flash { position: fixed; inset: 0; background: white; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
     .toast {
-      position: absolute;
-      left: 50%;
-      bottom: max(68px, calc(env(safe-area-inset-bottom) + 68px));
-      transform: translateX(-50%) translateY(20px);
-      padding: 12px 16px;
-      border-radius: 999px;
-      background: rgba(0,0,0,0.58);
-      border: 1px solid rgba(255,255,255,0.16);
-      opacity: 0;
-      transition: opacity .2s ease, transform .2s ease;
-      font-weight: 800;
-      white-space: nowrap;
+      position: absolute; left: 50%; bottom: max(68px, calc(env(safe-area-inset-bottom) + 68px));
+      transform: translateX(-50%) translateY(20px); padding: 12px 16px; border-radius: 999px;
+      background: rgba(0,0,0,0.58); border: 1px solid rgba(255,255,255,0.16); opacity: 0;
+      transition: opacity .2s ease, transform .2s ease; font-weight: 800; white-space: nowrap;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     @media (max-width: 520px) {
-      .card {
-        padding: 22px;
-        border-radius: 26px;
-      }
-
-      .buttons {
-        flex-direction: column;
-      }
-
-      button {
-        width: 100%;
-      }
-
-      .pill {
-        padding: 9px 11px;
-      }
-
-      .meta {
-        font-size: 12px;
-      }
+      .card { padding: 22px; border-radius: 26px; }
+      .buttons { flex-direction: column; }
+      button { width: 100%; }
+      .pill { padding: 9px 11px; }
+      .meta { font-size: 12px; }
     }
   </style>
 </head>
@@ -283,20 +89,20 @@
       <div class="meta">
         <div class="pill">Best: <span id="best">0</span></div>
         <div class="pill">Combo: <span id="combo">x1</span></div>
+        <div class="pill btn" id="muteBtn">🔊 Sound</div>
       </div>
     </div>
 
     <div class="center" id="startScreen">
       <div class="card">
         <h1><span class="gradient">Panic Tap</span></h1>
-        <p class="sub">Tap the good circles. Avoid the red liar. The game gets rude fast.</p>
-
+        <p class="sub">Starts slow. Gets faster every second. Avoid the red liar.</p>
         <div class="rules">
           <div class="rule"><span class="icon">✅</span> Tap glowing circles before they pop.</div>
           <div class="rule"><span class="icon">💣</span> Never tap the red circle.</div>
+          <div class="rule"><span class="icon">⚡</span> Speed rises +0.25 every second.</div>
           <div class="rule"><span class="icon">🔥</span> Streaks multiply your score.</div>
         </div>
-
         <div class="buttons">
           <button id="playBtn">Start panic</button>
           <button class="secondary" id="howBtn">Why viral?</button>
@@ -307,8 +113,7 @@
     <div class="center hidden" id="gameOverScreen">
       <div class="card">
         <h1><span class="gradient" id="endTitle">Cooked.</span></h1>
-        <p class="sub" id="endText">You scored 0. Your thumb filed a complaint.</p>
-
+        <p class="sub" id="endText">You scored 0.</p>
         <div class="buttons">
           <button id="againBtn">Run it back</button>
           <button class="secondary" id="shareBtn">Share score</button>
@@ -316,7 +121,7 @@
       </div>
     </div>
 
-    <div class="hint" id="hint">Desktop: click circles. Mobile: tap. Press Space to restart.</div>
+    <div class="hint" id="hint">Desktop: click circles. Mobile: tap. Press Space to restart. M to mute.</div>
     <div class="toast" id="toast">Copied share text</div>
   </div>
 
@@ -325,10 +130,10 @@
   <script>
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
-
     const scoreEl = document.getElementById("score");
     const bestEl = document.getElementById("best");
     const comboEl = document.getElementById("combo");
+    const muteBtn = document.getElementById("muteBtn");
     const startScreen = document.getElementById("startScreen");
     const gameOverScreen = document.getElementById("gameOverScreen");
     const playBtn = document.getElementById("playBtn");
@@ -340,29 +145,107 @@
     const flash = document.getElementById("flash");
     const toast = document.getElementById("toast");
 
-    let W = 0;
-    let H = 0;
-    let DPR = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+    // ---------- Settings you can tweak ----------
+    const SPEED_STEP = 0.25;   // how much speed rises every second
+    const SPEED_MAX = 8;       // cap (reached after 28 seconds)
+    const START_LIFE = 2.8;    // seconds a circle stays at speed x1
+    const START_SPAWN = 1.5;   // seconds between spawns at speed x1
 
+    let W = 0, H = 0, DPR = 1;
     let state = "start";
     let score = 0;
     let best = Number(localStorage.getItem("panicTapBest") || 0);
-    let combo = 1;
-    let streak = 0;
-    let misses = 0;
-    let time = 0;
-    let shake = 0;
-    let spawnTimer = 0;
-    let particles = [];
-    let targets = [];
-    let floatingTexts = [];
-    let stars = [];
-
+    let combo = 1, streak = 0, misses = 0, time = 0, shake = 0, spawnTimer = 0, lastSecond = 0;
+    let particles = [], targets = [], floatingTexts = [], stars = [];
     bestEl.textContent = best;
 
     const rand = (a, b) => a + Math.random() * (b - a);
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+    // ---------- Sound (no audio files needed) ----------
+    let audioCtx = null;
+    let muted = localStorage.getItem("panicTapMuted") === "1";
+    updateMuteBtn();
+
+    function audio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function tone({ freq = 440, to = null, type = "sine", dur = 0.12, vol = 0.25, delay = 0 }) {
+      if (muted) return;
+      const ac = audio();
+      const t0 = ac.currentTime + delay;
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (to) osc.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g).connect(ac.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+
+    function noise(dur = 0.3, vol = 0.3) {
+      if (muted) return;
+      const ac = audio();
+      const buf = ac.createBuffer(1, Math.floor(ac.sampleRate * dur), ac.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      const f = ac.createBiquadFilter();
+      f.type = "lowpass";
+      f.frequency.value = 900;
+      const g = ac.createGain();
+      g.gain.value = vol;
+      src.connect(f).connect(g).connect(ac.destination);
+      src.start();
+    }
+
+    const sfx = {
+      start() {
+        tone({ freq: 440, to: 880, type: "triangle", dur: 0.15 });
+        tone({ freq: 660, to: 1320, type: "triangle", dur: 0.18, delay: 0.1 });
+      },
+      tap(c) {
+        const base = 520 + Math.min(c, 8) * 60;
+        tone({ freq: base, to: base * 1.6, type: "sine", dur: 0.09, vol: 0.22 });
+      },
+      streak() {
+        [660, 880, 1100, 1320].forEach((f, i) => tone({ freq: f, type: "square", dur: 0.1, vol: 0.1, delay: i * 0.06 }));
+      },
+      miss() { tone({ freq: 220, to: 120, type: "sawtooth", dur: 0.18, vol: 0.18 }); },
+      over() {
+        noise(0.45, 0.35);
+        tone({ freq: 300, to: 60, type: "sawtooth", dur: 0.6, vol: 0.25 });
+      },
+      tick() { tone({ freq: 1500, type: "square", dur: 0.03, vol: 0.05 }); }
+    };
+
+    function updateMuteBtn() {
+      muteBtn.textContent = muted ? "🔇 Muted" : "🔊 Sound";
+    }
+
+    function toggleMute() {
+      muted = !muted;
+      localStorage.setItem("panicTapMuted", muted ? "1" : "0");
+      updateMuteBtn();
+      if (!muted) sfx.tap(1);
+    }
+
+    muteBtn.addEventListener("click", toggleMute);
+
+    // ---------- Speed ----------
+    function speed() {
+      return clamp(1 + Math.floor(time) * SPEED_STEP, 1, SPEED_MAX);
+    }
+
+    // ---------- Setup ----------
     function resize() {
       DPR = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
       W = window.innerWidth;
@@ -372,38 +255,25 @@
       canvas.style.width = W + "px";
       canvas.style.height = H + "px";
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
       stars = Array.from({ length: Math.floor(clamp(W * H / 12000, 40, 110)) }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: rand(0.6, 2.2),
-        a: rand(0.15, 0.7),
-        s: rand(0.15, 0.8)
+        x: Math.random() * W, y: Math.random() * H, r: rand(0.6, 2.2), a: rand(0.15, 0.7), s: rand(0.15, 0.8)
       }));
     }
-
     window.addEventListener("resize", resize, { passive: true });
     resize();
 
     function startGame() {
+      audio();
       state = "playing";
-      score = 0;
-      combo = 1;
-      streak = 0;
-      misses = 0;
-      time = 0;
-      shake = 0;
-      spawnTimer = 0;
-      targets = [];
-      particles = [];
-      floatingTexts = [];
+      score = 0; combo = 1; streak = 0; misses = 0; time = 0; shake = 0; spawnTimer = 0; lastSecond = 0;
+      targets = []; particles = []; floatingTexts = [];
       scoreEl.textContent = score;
       comboEl.textContent = "x1";
       startScreen.classList.add("hidden");
       gameOverScreen.classList.add("hidden");
       spawnTarget(true);
-      spawnTarget(true);
       flashScreen("rgba(53,224,255,0.9)", 0.22);
+      sfx.start();
     }
 
     function endGame(reason) {
@@ -411,75 +281,47 @@
       state = "over";
       shake = 22;
       flashScreen("rgba(255,35,74,0.95)", 0.35);
-
+      sfx.over();
       if (score > best) {
         best = score;
         localStorage.setItem("panicTapBest", String(best));
         bestEl.textContent = best;
       }
-
       let title = "Cooked.";
-      if (score >= 250) title = "Thumb Legend.";
-      else if (score >= 150) title = "Almost Human.";
-      else if (score >= 80) title = "Respectable Panic.";
-      else if (score < 25) title = "Tutorial Victim.";
-
+      if (score >= 400) title = "Thumb Legend.";
+      else if (score >= 250) title = "Almost Human.";
+      else if (score >= 120) title = "Respectable Panic.";
+      else if (score < 30) title = "Tutorial Victim.";
       endTitle.textContent = title;
-      endText.textContent = `${reason} Score: ${score}. Best: ${best}.`;
+      endText.textContent = `${reason} Score: ${score}. Reached speed x${speed().toFixed(2)}. Best: ${best}.`;
       setTimeout(() => gameOverScreen.classList.remove("hidden"), 260);
     }
 
-    function difficulty() {
-      return clamp(1 + score / 80 + time / 35, 1, 6);
-    }
-
     function spawnTarget(forceGood = false) {
-      const d = difficulty();
-      const radius = rand(34, 58) - d * 2.5;
-      const margin = Math.max(70, radius + 20);
-      const isBad = !forceGood && Math.random() < clamp(0.12 + d * 0.035, 0.12, 0.34);
-      const life = isBad ? rand(1.4, 2.1) : rand(1.25, 2.0) - d * 0.11;
-
+      const k = speed() - 1; // 0 at the start, 7 at max
+      const radius = clamp(rand(40, 60) - k * 2, 26, 60);
+      const margin = radius + 24;
+      const isBad = !forceGood && Math.random() < clamp(0.08 + k * 0.03, 0.08, 0.3);
+      const life = isBad ? rand(1.6, 2.2) : clamp(rand(START_LIFE - 0.3, START_LIFE) - k * 0.27, 0.7, START_LIFE);
+      const drift = 10 * k;
       targets.push({
-        x: rand(margin, W - margin),
-        y: rand(margin + 50, H - margin),
-        r: clamp(radius, 24, 58),
-        baseR: clamp(radius, 24, 58),
-        life: clamp(life, 0.62, 2.0),
-        maxLife: clamp(life, 0.62, 2.0),
-        bad: isBad,
-        born: time,
-        pulse: rand(0, Math.PI * 2),
-        vx: rand(-16, 16) * d * 0.05,
-        vy: rand(-16, 16) * d * 0.05
+        x: rand(margin, W - margin), y: rand(margin + 60, H - margin),
+        r: radius, baseR: radius, life, maxLife: life, bad: isBad,
+        pulse: rand(0, Math.PI * 2), vx: rand(-drift, drift), vy: rand(-drift, drift)
       });
     }
 
     function popParticles(x, y, color, amount = 18, power = 1) {
       for (let i = 0; i < amount; i++) {
-        particles.push({
-          x,
-          y,
-          vx: Math.cos(Math.PI * 2 * i / amount + rand(-0.3, 0.3)) * rand(80, 270) * power,
-          vy: Math.sin(Math.PI * 2 * i / amount + rand(-0.3, 0.3)) * rand(80, 270) * power,
-          r: rand(2, 6),
-          life: rand(0.35, 0.8),
-          maxLife: rand(0.35, 0.8),
-          color
-        });
+        const ang = Math.PI * 2 * i / amount + rand(-0.3, 0.3);
+        const sp = rand(80, 270) * power;
+        const life = rand(0.35, 0.8);
+        particles.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: rand(2, 6), life, maxLife: life, color });
       }
     }
 
     function addText(text, x, y, color = "#fff") {
-      floatingTexts.push({
-        text,
-        x,
-        y,
-        vy: -52,
-        life: 0.75,
-        maxLife: 0.75,
-        color
-      });
+      floatingTexts.push({ text, x, y, vy: -52, life: 0.75, maxLife: 0.75, color });
     }
 
     function flashScreen(color, duration) {
@@ -492,43 +334,36 @@
       });
     }
 
-    function handleHit(x, y) {
-      if (state === "start") {
-        startGame();
-        return;
-      }
+    function registerMiss(x, y, label, reason) {
+      misses++;
+      streak = 0;
+      combo = 1;
+      comboEl.textContent = "x1";
+      shake = Math.max(shake, 7);
+      sfx.miss();
+      addText(label, x, y, "#ff8fa3");
+      popParticles(x, y, "#ff8fa3", 12, 0.6);
+      if (misses >= 3) endGame(reason);
+    }
 
+    function handleHit(x, y) {
+      audio();
+      if (state === "start") { startGame(); return; }
       if (state !== "playing") return;
 
-      let hitIndex = -1;
-      let hitDist = Infinity;
-
+      let hitIndex = -1, hitDist = Infinity;
       for (let i = targets.length - 1; i >= 0; i--) {
         const t = targets[i];
-        const dx = x - t.x;
-        const dy = y - t.y;
-        const dist = Math.hypot(dx, dy);
-
-        if (dist <= t.r * 1.08 && dist < hitDist) {
-          hitIndex = i;
-          hitDist = dist;
-        }
+        const dist = Math.hypot(x - t.x, y - t.y);
+        if (dist <= t.r * 1.08 && dist < hitDist) { hitIndex = i; hitDist = dist; }
       }
 
       if (hitIndex === -1) {
-        misses++;
-        streak = 0;
-        combo = 1;
-        comboEl.textContent = "x1";
-        shake = Math.max(shake, 5);
-        addText("miss", x, y, "#ff8fa3");
-        popParticles(x, y, "#ff8fa3", 8, 0.45);
-        if (misses >= 3) endGame("Three panic taps. The screen won.");
+        registerMiss(x, y, "miss", "Three panic taps. The screen won.");
         return;
       }
 
       const t = targets.splice(hitIndex, 1)[0];
-
       if (t.bad) {
         popParticles(t.x, t.y, "#ff234a", 36, 1.25);
         endGame("You tapped the red liar.");
@@ -541,65 +376,37 @@
       score += gained;
       scoreEl.textContent = score;
       comboEl.textContent = "x" + combo;
-
+      sfx.tap(combo);
       popParticles(t.x, t.y, combo >= 4 ? "#ffd166" : "#35e0ff", 22 + combo * 2, 0.95);
       addText("+" + gained, t.x, t.y - t.r, combo >= 4 ? "#ffd166" : "#ffffff");
 
       if (streak % 10 === 0) {
         addText(`${streak} streak!`, W / 2, H * 0.32, "#ffd166");
         flashScreen("rgba(255,209,102,0.8)", 0.2);
+        sfx.streak();
       }
 
-      const d = difficulty();
-      const maxTargets = clamp(2 + Math.floor(d), 2, 7);
+      const maxTargets = clamp(2 + Math.floor((speed() - 1) / 1.5), 1, 7);
       while (targets.length < maxTargets) spawnTarget();
     }
 
-    function pointerPos(e) {
-      if (e.touches && e.touches[0]) {
-        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      }
-      return { x: e.clientX, y: e.clientY };
-    }
-
-    canvas.addEventListener("pointerdown", e => {
-      const p = pointerPos(e);
-      handleHit(p.x, p.y);
-    });
-
+    canvas.addEventListener("pointerdown", e => handleHit(e.clientX, e.clientY));
     playBtn.addEventListener("click", startGame);
     againBtn.addEventListener("click", startGame);
-
-    howBtn.addEventListener("click", () => {
-      showToast("Short rounds + instant failure + shareable score = better replay loop");
-    });
+    howBtn.addEventListener("click", () => showToast("Short rounds + instant failure + shareable score = replay loop"));
 
     shareBtn.addEventListener("click", async () => {
-      const text = `I scored ${score} in Panic Tap. Best: ${best}. Try beating my panic thumb.`;
-
+      const text = `I scored ${score} in Panic Tap and reached speed x${speed().toFixed(2)}. Best: ${best}. Beat me: ${location.href}`;
       if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "Panic Tap",
-            text
-          });
-          return;
-        } catch (e) {}
+        try { await navigator.share({ title: "Panic Tap", text }); return; } catch (e) {}
       }
-
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("Copied share text");
-      } catch (e) {
-        showToast(text);
-      }
+      try { await navigator.clipboard.writeText(text); showToast("Copied share text"); }
+      catch (e) { showToast(text); }
     });
 
     window.addEventListener("keydown", e => {
-      if (e.code === "Space") {
-        e.preventDefault();
-        if (state !== "playing") startGame();
-      }
+      if (e.code === "Space") { e.preventDefault(); if (state !== "playing") startGame(); }
+      if (e.code === "KeyM") toggleMute();
     });
 
     function showToast(message) {
@@ -609,79 +416,68 @@
       showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
     }
 
+    // ---------- Update ----------
     function update(dt) {
       time += dt;
 
       if (state === "playing") {
-        spawnTimer -= dt;
-        const d = difficulty();
-        const spawnEvery = clamp(1.05 - d * 0.11, 0.28, 0.95);
-
-        if (spawnTimer <= 0) {
-          spawnTarget();
-          spawnTimer = spawnEvery;
+        const sec = Math.floor(time);
+        if (sec > lastSecond) {
+          lastSecond = sec;
+          const s = speed();
+          if (s < SPEED_MAX) {
+            if (sec % 4 === 0) {
+              addText(`speed x${s.toFixed(2)}`, W / 2, H * 0.22, "#35e0ff");
+              sfx.tick();
+            }
+          } else if (sec === Math.ceil((SPEED_MAX - 1) / SPEED_STEP)) {
+            addText("MAX SPEED", W / 2, H * 0.22, "#ff3d81");
+            sfx.streak();
+          }
         }
+
+        spawnTimer -= dt;
+        const k = speed() - 1;
+        const spawnEvery = clamp(START_SPAWN - k * 0.16, 0.3, START_SPAWN);
+        if (spawnTimer <= 0) { spawnTarget(); spawnTimer = spawnEvery; }
 
         for (let i = targets.length - 1; i >= 0; i--) {
           const t = targets[i];
-
           t.life -= dt;
           t.pulse += dt * 7;
           t.x += t.vx * dt;
           t.y += t.vy * dt;
           t.r = t.baseR * (1 + Math.sin(t.pulse) * 0.04);
-
           if (t.x < t.r || t.x > W - t.r) t.vx *= -1;
           if (t.y < t.r + 56 || t.y > H - t.r) t.vy *= -1;
 
           if (t.life <= 0) {
             targets.splice(i, 1);
-
-            if (!t.bad) {
-              streak = 0;
-              combo = 1;
-              comboEl.textContent = "x1";
-              misses++;
-              shake = Math.max(shake, 9);
-              popParticles(t.x, t.y, "#ff8fa3", 18, 0.8);
-              addText("too slow", t.x, t.y, "#ff8fa3");
-              if (misses >= 3) {
-                endGame("Too many circles escaped.");
-              }
-            }
+            if (!t.bad) registerMiss(t.x, t.y, "too slow", "Too many circles escaped.");
           }
         }
       }
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
-        p.life -= dt;
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.vx *= Math.pow(0.05, dt);
-        p.vy *= Math.pow(0.05, dt);
-        p.vy += 260 * dt;
-
+        p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        p.vx *= Math.pow(0.05, dt); p.vy *= Math.pow(0.05, dt); p.vy += 260 * dt;
         if (p.life <= 0) particles.splice(i, 1);
       }
 
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
-        ft.life -= dt;
-        ft.y += ft.vy * dt;
-        ft.vy *= Math.pow(0.1, dt);
-
+        ft.life -= dt; ft.y += ft.vy * dt; ft.vy *= Math.pow(0.1, dt);
         if (ft.life <= 0) floatingTexts.splice(i, 1);
       }
 
       shake *= Math.pow(0.03, dt);
     }
 
+    // ---------- Draw ----------
     function drawBackground() {
       const g = ctx.createRadialGradient(W * 0.5, H * 0.25, 0, W * 0.5, H * 0.5, Math.max(W, H));
-      g.addColorStop(0, "#3b1767");
-      g.addColorStop(0.46, "#111432");
-      g.addColorStop(1, "#050610");
+      g.addColorStop(0, "#3b1767"); g.addColorStop(0.46, "#111432"); g.addColorStop(1, "#050610");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
 
@@ -689,35 +485,23 @@
         s.y += s.s * 0.18;
         if (s.y > H + 4) s.y = -4;
         ctx.globalAlpha = s.a * (0.65 + Math.sin(time * 2 + s.x) * 0.35);
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
 
       ctx.save();
       ctx.globalAlpha = 0.12;
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = "#fff";
       ctx.lineWidth = 1;
-
       const gap = 56;
-      const offset = (time * 22) % gap;
-
+      const offset = (time * (10 + speed() * 4)) % gap;
       for (let x = -gap; x < W + gap; x += gap) {
-        ctx.beginPath();
-        ctx.moveTo(x + offset, 0);
-        ctx.lineTo(x - H * 0.25 + offset, H);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + offset, 0); ctx.lineTo(x - H * 0.25 + offset, H); ctx.stroke();
       }
-
       for (let y = -gap; y < H + gap; y += gap) {
-        ctx.beginPath();
-        ctx.moveTo(0, y + offset);
-        ctx.lineTo(W, y + offset);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, y + offset); ctx.lineTo(W, y + offset); ctx.stroke();
       }
-
       ctx.restore();
     }
 
@@ -732,69 +516,47 @@
 
       ctx.globalAlpha = 0.22;
       const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, t.r * 2.2);
-      glow.addColorStop(0, color);
-      glow.addColorStop(1, "rgba(255,255,255,0)");
+      glow.addColorStop(0, color); glow.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(0, 0, t.r * 2.2, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, t.r * 2.2, 0, Math.PI * 2); ctx.fill();
 
       ctx.globalAlpha = 1;
       const body = ctx.createRadialGradient(-t.r * 0.35, -t.r * 0.45, t.r * 0.1, 0, 0, t.r);
-      body.addColorStop(0, "#ffffff");
-      body.addColorStop(0.18, color);
-      body.addColorStop(1, inner);
+      body.addColorStop(0, "#fff"); body.addColorStop(0.18, color); body.addColorStop(1, inner);
       ctx.fillStyle = body;
-      ctx.beginPath();
-      ctx.arc(0, 0, t.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, t.r, 0, Math.PI * 2); ctx.fill();
 
       ctx.lineWidth = 6;
       ctx.strokeStyle = "rgba(255,255,255,0.22)";
-      ctx.beginPath();
-      ctx.arc(0, 0, t.r + 7, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, t.r + 7, 0, Math.PI * 2); ctx.stroke();
 
       ctx.strokeStyle = ring;
       ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.arc(0, 0, t.r + 7, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, t.r + 7, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress); ctx.stroke();
 
       ctx.fillStyle = "rgba(255,255,255,0.9)";
-      ctx.beginPath();
-      ctx.arc(-t.r * 0.28, -t.r * 0.34, t.r * 0.16, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(-t.r * 0.28, -t.r * 0.34, t.r * 0.16, 0, Math.PI * 2); ctx.fill();
 
       if (t.bad) {
-        ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 5;
-        ctx.lineCap = "round";
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(-t.r * 0.28, -t.r * 0.28);
-        ctx.lineTo(t.r * 0.28, t.r * 0.28);
-        ctx.moveTo(t.r * 0.28, -t.r * 0.28);
-        ctx.lineTo(-t.r * 0.28, t.r * 0.28);
+        ctx.moveTo(-t.r * 0.28, -t.r * 0.28); ctx.lineTo(t.r * 0.28, t.r * 0.28);
+        ctx.moveTo(t.r * 0.28, -t.r * 0.28); ctx.lineTo(-t.r * 0.28, t.r * 0.28);
         ctx.stroke();
       } else {
         ctx.fillStyle = "rgba(255,255,255,0.95)";
         ctx.font = `900 ${Math.max(16, t.r * 0.55)}px system-ui`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText("TAP", 0, 2);
       }
-
       ctx.restore();
     }
 
     function drawParticles() {
       for (const p of particles) {
         const a = clamp(p.life / p.maxLife, 0, 1);
-        ctx.globalAlpha = a;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * (0.5 + a), 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = a; ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.5 + a), 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
@@ -803,59 +565,45 @@
       for (const ft of floatingTexts) {
         const a = clamp(ft.life / ft.maxLife, 0, 1);
         ctx.globalAlpha = a;
-        ctx.fillStyle = ft.color;
-        ctx.strokeStyle = "rgba(0,0,0,0.45)";
-        ctx.lineWidth = 5;
+        ctx.fillStyle = ft.color; ctx.strokeStyle = "rgba(0,0,0,0.45)"; ctx.lineWidth = 5;
         ctx.font = `900 ${22 + (1 - a) * 10}px system-ui`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.strokeText(ft.text, ft.x, ft.y);
-        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.strokeText(ft.text, ft.x, ft.y); ctx.fillText(ft.text, ft.x, ft.y);
       }
       ctx.globalAlpha = 1;
     }
 
     function drawStatus() {
       if (state !== "playing") return;
-
       ctx.save();
       const danger = clamp(misses / 3, 0, 1);
       if (danger > 0) {
         ctx.globalAlpha = danger * 0.22 * (0.5 + Math.sin(time * 16) * 0.5);
-        ctx.strokeStyle = "#ff234a";
-        ctx.lineWidth = 16;
+        ctx.strokeStyle = "#ff234a"; ctx.lineWidth = 16;
         ctx.strokeRect(8, 8, W - 16, H - 16);
       }
-
       ctx.globalAlpha = 0.9;
       ctx.fillStyle = misses >= 2 ? "#ff8fa3" : "rgba(255,255,255,0.72)";
       ctx.font = "800 13px system-ui";
       ctx.textAlign = "center";
-      ctx.fillText(`Misses: ${misses}/3`, W / 2, Math.max(28, window.innerWidth < 500 ? 88 : 36));
+      const y = window.innerWidth < 500 ? 118 : 36;
+      ctx.fillText(`Speed x${speed().toFixed(2)}   ·   Misses ${misses}/3`, W / 2, y);
       ctx.restore();
     }
 
     function draw() {
       ctx.save();
-
-      if (shake > 0.2) {
-        ctx.translate(rand(-shake, shake), rand(-shake, shake));
-      }
-
+      if (shake > 0.2) ctx.translate(rand(-shake, shake), rand(-shake, shake));
       drawBackground();
-
       targets.sort((a, b) => a.r - b.r);
       for (const t of targets) drawTarget(t);
-
       drawParticles();
       drawFloatingTexts();
       drawStatus();
-
       ctx.restore();
     }
 
     let last = performance.now();
-
     function loop(now) {
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
@@ -863,7 +611,6 @@
       draw();
       requestAnimationFrame(loop);
     }
-
     requestAnimationFrame(loop);
   </script>
 </body>
